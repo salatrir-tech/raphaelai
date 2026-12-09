@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>raphaelai — free AI image generator</title>
+<meta name="description" content="Turn a sentence into an image. Free AI image generator, no sign-up, no account. Type a prompt, pick a style and size, download the picture.">
+<link rel="canonical" href="https://raphaelai.xyz/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="raphaelai">
+<meta property="og:url" content="https://raphaelai.xyz/">
+<meta property="og:title" content="raphaelai — free AI image generator">
+<meta property="og:description" content="Turn a sentence into an image. Free, no sign-up.">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root{
+  --bg:#0e0f13;--panel:#16181f;--panel2:#1d2029;--line:#2a2e3a;--text:#f2f3f7;--muted:#9aa1b1;
+  --accent:#6c8cff;--accent2:#9d6bff;--ok:#3ddc97;--warn:#ffb86b;--radius:16px;
+}
+html[data-theme="light"]{
+  --bg:#f6f7fb;--panel:#ffffff;--panel2:#f0f2f8;--line:#e2e6f0;--text:#14161d;--muted:#5b6376;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:"Segoe UI",system-ui,-apple-system,"Noto Sans Arabic","Helvetica Neue",Arial,sans-serif;line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-decoration:none}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+header{display:flex;align-items:center;gap:14px;padding:18px 0;border-bottom:1px solid var(--line)}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:-.02em;font-size:20px}
+.logo .dot{width:26px;height:26px;border-radius:9px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:inline-block}
+.spacer{flex:1}
+select,button,input,textarea{font:inherit;color:inherit}
+.lang{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:7px 10px;cursor:pointer}
+.iconbtn{background:var(--panel);border:1px solid var(--line);border-radius:10px;width:38px;height:38px;display:grid;place-items:center;cursor:pointer}
+h1{font-size:clamp(26px,4.4vw,40px);line-height:1.15;letter-spacing:-.03em;margin:34px 0 8px}
+.lede{color:var(--muted);margin:0 0 24px;max-width:56ch}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:16px}
+textarea{width:100%;min-height:104px;resize:vertical;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:14px;outline:none}
+textarea:focus{border-color:var(--accent)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.chip{background:var(--panel2);border:1px solid var(--line);border-radius:999px;padding:7px 13px;cursor:pointer;font-size:14px;color:var(--muted)}
+.chip[aria-pressed="true"]{background:rgba(108,140,255,.16);border-color:var(--accent);color:var(--text)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.row.between{justify-content:space-between}
+.field{display:flex;align-items:center;gap:8px;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:8px 12px}
+.field label{color:var(--muted);font-size:13px}
+.field select{background:transparent;border:0;outline:none;cursor:pointer;padding:2px}
+.primary{background:linear-gradient(135deg,var(--accent),var(--accent2));border:0;border-radius:12px;color:#fff;font-weight:600;padding:12px 22px;cursor:pointer;min-width:150px}
+.primary:disabled{opacity:.55;cursor:not-allowed}
+.ghost{background:transparent;border:1px solid var(--line);border-radius:12px;padding:11px 16px;cursor:pointer;color:var(--muted)}
+.status{margin-top:12px;font-size:14px;color:var(--muted);min-height:20px}
+.stage{margin-top:22px;display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+.result{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;min-height:260px;display:grid;place-items:center}
+.result img{display:block;width:100%;height:auto}
+.placeholder{color:var(--muted);padding:38px 18px;text-align:center;font-size:15px}
+.spinner{width:34px;height:34px;border-radius:50%;border:3px solid var(--line);border-top-color:var(--accent);animation:spin 900ms linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.gallery{margin-top:26px}
+.gallery h2{font-size:16px;color:var(--muted);font-weight:600;margin:0 0 10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px}
+.grid a{display:block;border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+.grid img{display:block;width:100%;height:100%;object-fit:cover;aspect-ratio:1/1}
+footer{margin:44px 0 28px;padding-top:20px;border-top:1px solid var(--line);color:var(--muted);font-size:14px;display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
+.faq{margin-top:34px}
+.faq h2{font-size:18px;margin:0 0 12px}
+.faq details{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:8px;background:var(--panel)}
+.faq summary{cursor:pointer;font-weight:600}
+.faq p{color:var(--muted);margin:8px 0 0}
+[dir="rtl"] .row,[dir="rtl"] .chips{direction:rtl}
+@media(min-width:820px){.stage{grid-template-columns:minmax(0,420px) minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo"><span class="dot"></span>raphaelai</div>
+    <span class="spacer"></span>
+    <select class="lang" id="lang" aria-label="Language">
+      <option value="ar">العربية</option>
+      <option value="en" selected>English</option>
+      <option value="fr">Français</option>
+    </select>
+    <button class="iconbtn" id="theme" aria-label="Theme">◐</button>
+  </header>
+
+  <h1 id="h1">Turn a sentence into an image</h1>
+  <p class="lede" id="lede">Free AI image generator. No sign-up, no account, no app to install. Write what you want to see, choose a style and a size, and download the picture.</p>
+
+  <section class="card" aria-label="Generator">
+    <textarea id="prompt" placeholder="A lantern-lit alley in the Marrakech medina at dusk, warm light, shallow depth of field"></textarea>
+    <div class="chips" id="styles" role="group" aria-label="Style"></div>
+    <div class="row between">
+      <div class="row">
+        <div class="field"><label for="ratio" id="ratioLabel">Size</label>
+          <select id="ratio">
+            <option value="1:1">1:1</option>
+            <option value="4:3">4:3</option>
+            <option value="3:4">3:4</option>
+            <option value="16:9">16:9</option>
+            <option value="9:16">9:16</option>
+          </select>
+        </div>
+        <button class="ghost" id="surprise" type="button">Surprise me</button>
+      </div>
+      <button class="primary" id="generate" type="button">Generate</button>
+    </div>
+    <p class="status" id="status" role="status" aria-live="polite"></p>
+  </section>
+
+  <div class="stage">
+    <div class="result" id="result">
+      <div class="placeholder" id="placeholder">Your image will appear here.</div>
+    </div>
+    <div>
+      <div class="tools" id="tools" hidden>
+        <a class="primary" id="download" download="raphaelai.jpg" href="#">Download</a>
+        <button class="ghost" id="variation" type="button">New variation</button>
+        <button class="ghost" id="copyPrompt" type="button">Copy prompt</button>
+      </div>
+      <section class="gallery" id="galleryWrap" hidden>
+        <h2 id="recentTitle">Recent images (kept in this browser)</h2>
+        <div class="grid" id="gallery"></div>
+      </section>
+    </div>
+  </div>
+
+  <section class="faq">
+    <h2 id="faqTitle">Questions</h2>
+    <details><summary id="q1">Is it really free?</summary><p id="a1">Yes. The site runs on free image-generation capacity, so there is a daily limit shared by all visitors. If it is used up, the generator falls back to a slower free engine and you may wait a little longer.</p></details>
+    <details><summary id="q2">Do I need an account?</summary><p id="a2">No. There is nothing to sign up for. Your prompt is sent to the image engine and the picture comes back; nothing is stored on a server and no history is kept for you.</p></details>
+    <details><summary id="q3">Can I use the images commercially?</summary><p id="a3">The generator's model allows commercial use of its output. You are responsible for what you ask for: do not generate other people's likenesses, trademarks or anything unlawful.</p></details>
+    <details><summary id="q4">How many images can I make?</summary><p id="a4">One at a time, with a short pause between requests so the free capacity is shared fairly. There is no paid tier and nothing to buy.</p></details>
+  </section>
+
+  <footer>
+    <span id="footLeft">raphaelai.xyz — a free tool, no account needed.</span>
+    <span id="footRight">Questions: <a href="https://wa.me/212612605737">WhatsApp</a></span>
+  </footer>
+</div>
+<script src="/app.js"></script>
+</body>
+</html>
