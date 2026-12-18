@@ -91,6 +91,12 @@ footer{position:sticky;bottom:0;z-index:20;background:linear-gradient(180deg,rgb
 .faq summary{cursor:pointer;font-weight:600;font-size:14px}
 .faq p{color:var(--muted);font-size:13.5px;margin:8px 0 0}
 .legal{color:#6d7f93;font-size:11.5px;text-align:center;margin:14px 0 4px;line-height:1.6}
+.tabs{position:sticky;top:56px;z-index:19;display:flex;flex-wrap:wrap;gap:6px;padding:8px 14px;background:rgba(11,14,18,.95);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.tab{border:1px solid var(--line);background:var(--panel);color:var(--muted);border-radius:999px;padding:6px 11px;font-size:13px;line-height:1.2;white-space:nowrap}
+.tab.on{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#20160a;border-color:transparent;font-weight:700}
+.tabhead{padding:18px 2px 0}
+.tabhead h2{font-size:16px;margin:0 0 3px}
+.tabhead p{margin:0 0 12px;color:var(--muted);font-size:13px}
 @media(min-width:720px){.cards{grid-template-columns:repeat(4,1fr)}}
 </style>
 </head>
@@ -104,8 +110,10 @@ footer{position:sticky;bottom:0;z-index:20;background:linear-gradient(180deg,rgb
     <button class="ibtn" id="btnNew" aria-label="new chat">+</button>
     <button class="ibtn" id="btnLang" aria-label="language">EN</button>
   </header>
+  <nav class="tabs" id="tabs" aria-label="assistants"></nav>
   <main>
     <section class="hero" id="hero">
+      <div class="tabhead"><h2 id="tabTitle"></h2><p id="tabDesc"></p></div>
       <h1 id="h1"></h1>
       <p id="lede"></p>
       <div class="badges"><span class="badge" id="b1"></span><span class="badge" id="b2"></span><span class="badge" id="b3"></span></div>
@@ -134,12 +142,24 @@ footer{position:sticky;bottom:0;z-index:20;background:linear-gradient(180deg,rgb
 (function(){"use strict";
 var API="https://raphaelai-api.salatrir.workers.dev",LIMIT=25;
 var $=function(i){return document.getElementById(i)};
-var K={chats:"rl3_chats",mem:"rl3_mem",use:"rl3_use",lang:"rl3_lang"};
+var K={chats:"rl3_chats",mem:"rl3_mem",use:"rl3_use",lang:"rl3_lang",tab:"rl3_tab",active:"rl3_active"};
 var T={
 ar:{brand:"رافائيل",sub:"محادثة مجانية بالعربية أولا",lang:"EN",
 h1:"اسأل أي شيء، واحصل على الجواب بالعربية.",
 lede:"مجاني وبدون حساب. تفتح، تسأل، تحصل على الجواب. محادثاتك تبقى في متصفحك، والذاكرة تحفظ فقط ما تختار أن يُحفظ.",
 b1:"بدون تسجيل",b2:"عداد ظاهر قبل أن تبدأ",b3:"يتذكرك بين المحادثات",
+tabs:[
+["advice","نصيحة","نصيحة شخصية ومشاكل","مشكلة تريد لها حلا عمليا، بخطوات صغيرة",["عندي مشكلة مع جاري وأريد حلا عمليا","أحتاج أن أقرر بين وظيفتين، ساعدني أفكر","أؤجل كل شيء منذ أسابيع، من أين أبدأ؟"]],
+["study","دراسة","التعليم والتعلم","شرح، مراجعة، تحضير امتحان",["اشرح لي الكسور بمثال محلول","حضّر لي خطة مراجعة لأسبوع قبل الامتحان","لخص لي هذا الدرس في خمس نقاط: "]],
+["write","كتابة","الكتابة والمحتوى","رسالة أو مقال أو منشور، نص جاهز للنسخ",["اكتب رسالة طلب عمل قصيرة ومهنية","اكتب منشورا عن خدمتي في الترجمة","حسّن هذا النص واجعله أوضح: "]],
+["money","مال","المال والأعمال والاستثمار","أرقام وحسابات وقرارات، بلا وعود",["احسب لي: ادخار أم استثمار لمبلغ صغير؟","كيف أسعّر خدمتي ككاتب عمومي؟","اشرح لي مخاطر مشروع صغير بالأرقام"]],
+["health","صحة","الصحة والتغذية","معلومات عامة، وليس تشخيصا ولا وصفة",["ما الأكل المتوازن ليوم كامل بميزانية صغيرة؟","كيف أبدأ الرياضة بعد سنوات من الجلوس؟","متى يجب أن أزور الطبيب بسبب صداع متكرر؟"]],
+["code","برمجة","البرمجة والتقنية","أخطاء، كود، أدوات، أنظمة",["عندي خطأ في جافاسكريبت ولا أعرف سببه","ما الفرق بين API وWebhook بمثال؟","راجع هذا الكود وقل لي ما فيه: "]],
+["research","بحث","البحث عن المعلومات","يجيب، ويقول بصراحة ما لا يعرفه",["ما الذي يجب أن أعرفه قبل شراء سيارة مستعملة؟","كيف أتحقق من معلومة وصلتني في واتساب؟","لخص لي موضوعا معقدا في نقاط"]],
+["relations","علاقات","العلاقات والحياة العاطفية","كلام تقوله فعلا، بلا موعظة",["كيف أتكلم مع شخص جرحني دون أن أهاجم؟","كيف أضع حدودا مع عائلتي؟","صديقي ابتعد عني ولا أعرف السبب"]],
+["create","إبداع","الإبداع والتصميم","اتجاهات بصرية وأفكار قابلة للتنفيذ",["أعطني ثلاث أفكار لشعار مكتب ترجمة","كيف أنظم صفحة تعريفية لخدمتي؟","اقترح لوحة ألوان لمشروع صغير"]],
+["work","عمل","العمل والتوظيف","سيرة، مقابلة، تفاوض على الراتب",["اكتب فقرة سيرة ذاتية عن خبرتي ككاتب عمومي","كيف أجيب عن سؤال: ما نقاط ضعفك؟","كيف أتفاوض على الراتب بأدب؟"]]],
+
 meterLbl:"رسائلك المتبقية اليوم",meterNote:"القدرة المجانية مشتركة بين كل الزوار وتُصفَّر الساعة 00:00 UTC. حين تضيق، ينتقل الموقع تلقائيا إلى محرك أصغر بدل أن يتوقف في منتصف الجواب.",
 cards:[["رسالة إدارية","طلب أو شكوى أو توكيل جاهز للنسخ"],["صحّح نصي","إنجليزية أو عربية: تصحيح وتوضيح"],["اشرح ببساطة","حوّل نصا صعبا إلى كلام مفهوم"],["ترجم","عربية، فرنسية، إنجليزية"]],
 prompts:["اكتب لي طلبا إداريا موجزا إلى المقاطعة حول تصحيح عنواني، جاهزا للنسخ.","صحّح هذا النص الإنجليزي وأعد كتابته بأسلوب مهني، ثم اشرح الأخطاء في سطرين: ","اشرح لي هذا النص بكلمات بسيطة، كأنني لست متخصصا: ","ترجم هذا النص إلى العربية بأسلوب رسمي واضح: "],
@@ -157,6 +177,18 @@ en:{brand:"Raphael",sub:"Free chat, Arabic first",lang:"ع",
 h1:"Ask anything, get the answer.",
 lede:"Free and account-free. Open it, ask, get the answer. Your chats stay in this browser, and memory keeps only what you choose to keep.",
 b1:"No sign-up",b2:"Limit shown before you start",b3:"Remembers you across chats",
+tabs:[
+["advice","Advice","Personal advice and problems","A problem you want a practical way out of",["I have a problem with my neighbour and want a practical fix","I have to choose between two jobs, help me think","I have put everything off for weeks, where do I start?"]],
+["study","Study","Education and learning","Explain, revise, prepare an exam",["Explain fractions to me with one worked example","Build me a one-week revision plan before an exam","Summarise this lesson in five points: "]],
+["write","Writing","Writing and content","A letter, article or post, finished and ready to copy",["Write a short professional job application letter","Write a post about my translation service","Improve this text and make it clearer: "]],
+["money","Money","Money, business and investment","Numbers and decisions, no promises",["Work out whether saving or investing suits a small amount","How should I price my writing service?","Explain the risks of a small business in numbers"]],
+["health","Health","Health and nutrition","General information, not a diagnosis or a prescription",["What is a balanced day of food on a small budget?","How do I start exercising after years sitting down?","When should I see a doctor about repeated headaches?"]],
+["code","Code","Programming and technology","Errors, code, tools, systems",["I have a JavaScript error and cannot find the cause","What is the difference between an API and a webhook?","Review this code and tell me what is wrong: "]],
+["research","Research","Information research","Answers, and says plainly what it cannot know",["What should I know before buying a used car?","How do I check a claim I saw on WhatsApp?","Summarise a complex topic in points"]],
+["relations","Relationships","Relationships and emotional life","Words to say, without moralising",["How do I talk to someone who hurt me without attacking?","How do I set boundaries with my family?","A friend pulled away and I do not know why"]],
+["create","Design","Creativity and design","Visual directions and ideas you can act on",["Give me three logo ideas for a translation office","How should I structure a page for my service?","Suggest a colour palette for a small project"]],
+["work","Work","Work and employment","CV, interview, negotiation",["Write a CV paragraph about my experience as a public writer","How do I answer what is your weakness?","How do I negotiate salary politely?"]]],
+
 meterLbl:"Messages left today",meterNote:"The free capacity is shared by every visitor and resets at 00:00 UTC. When it gets tight the site steps down to a smaller engine instead of stopping mid-answer.",
 cards:[["Admin letter","A request, complaint or power of attorney, ready to copy"],["Fix my text","English or Arabic: correct it and explain"],["Explain simply","Turn a hard text into plain words"],["Translate","Arabic, French, English"]],
 prompts:["Write a short formal letter to my local council asking them to correct my address, ready to copy.","Correct this English text and rewrite it in a professional tone, then explain the mistakes in two lines: ","Explain this text in plain words, as if I am not a specialist: ","Translate this text into clear formal Arabic: "],
@@ -171,7 +203,7 @@ faq:[["Is it really free?","Yes, and there is nothing to buy. The site runs on a
 legal:"Raphael is a free tool with no account. Answers are generated automatically and can be wrong. Do not send sensitive information you would not want to pass through an external service.",
 hint:"Your chats stay in this browser.",clear:"Clear this chat",mic:"Voice input",micNo:"This browser does not support voice input",listening:"Listening…",engine:"Engine"}
 };
-var S={lang:"ar",chats:[],id:null,mem:[],use:{d:"",n:0},busy:false,abort:null,err:""};
+var S={lang:"ar",chats:[],active:{},tab:"advice",mem:[],use:{d:"",n:0},busy:false,abort:null,err:""};
 function t(){return T[S.lang]}
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 function load(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
@@ -219,13 +251,7 @@ function applyLang(code){
   $("hintText").textContent=L.hint;
   $("btnClear").textContent=L.clear;
   $("mic").title=L.mic;
-  var cb=$("cards");cb.innerHTML="";
-  L.cards.forEach(function(c,i){
-    var b=document.createElement("button");b.type="button";b.className="card";
-    b.innerHTML="<b>"+esc(c[0])+"</b><span>"+esc(c[1])+"</span>";
-    b.onclick=function(){$("input").value=L.prompts[i];$("input").focus();autoGrow()};
-    cb.appendChild(b);
-  });
+  renderTabs();
   var fb=$("faqBody");fb.innerHTML="";
   L.faq.forEach(function(q){
     var d=document.createElement("details");
@@ -244,22 +270,43 @@ function renderMeter(){
   $("meterNum").textContent=L.quota.replace("{n}",n).replace("{L}",LIMIT);
   $("meterBar").style.width=Math.round(n/LIMIT*100)+"%";
 }
-function cur(){for(var i=0;i<S.chats.length;i++)if(S.chats[i].id===S.id)return S.chats[i];return null}
+function cur(){var id=S.active[S.tab];for(var i=0;i<S.chats.length;i++)if(S.chats[i].id===id)return S.chats[i];return null}
 function newChat(){
-  var c={id:"c"+Date.now(),title:"",ts:Date.now(),msgs:[]};
-  S.chats.unshift(c);S.id=c.id;save(K.chats,S.chats);renderMsgs();return c;
+  var c={id:"c"+Date.now(),tab:S.tab,title:"",ts:Date.now(),msgs:[]};
+  S.chats.unshift(c);S.active[S.tab]=c.id;save(K.chats,S.chats);save(K.active,S.active);return c;
 }
+function tabDef(id){var a=t().tabs;for(var i=0;i<a.length;i++)if(a[i][0]===id)return a[i];return a[0]}
+function renderTabs(){
+  var box=$("tabs");box.innerHTML="";
+  t().tabs.forEach(function(d){
+    var b=document.createElement("button");b.type="button";
+    b.className="tab"+(d[0]===S.tab?" on":"");
+    b.textContent=d[1];b.setAttribute("aria-pressed",d[0]===S.tab?"true":"false");
+    b.onclick=function(){switchTab(d[0])};
+    box.appendChild(b);
+  });
+  var d=tabDef(S.tab);
+  $("tabTitle").textContent=d[2];$("tabDesc").textContent=d[3];
+  var cb=$("cards");cb.innerHTML="";
+  d[4].forEach(function(q){
+    var b=document.createElement("button");b.type="button";b.className="card";
+    b.innerHTML="<span>"+esc(q)+"</span>";
+    b.onclick=function(){$("input").value=q;$("input").focus();autoGrow()};
+    cb.appendChild(b);
+  });
+}
+function switchTab(id){S.tab=id;save(K.tab,id);S.err="";renderTabs();renderMsgs()}
 function renderMsgs(){
   var box=$("msgs"),L=t(),c=cur();
   box.innerHTML="";
   var has=c&&c.msgs.length;
   $("hero").style.display=has?"none":"block";
   if(!has)return;
-  c.msgs.forEach(function(m,i){box.appendChild(msgEl(m,i))});
+  c.msgs.forEach(function(m,i){box.appendChild(msgEl(m,i,i===c.msgs.length-1))});
   if(S.err){var e=document.createElement("div");e.className="msg a";e.innerHTML='<div class="body err">'+esc(S.err)+"</div>";box.appendChild(e)}
   window.scrollTo({top:document.body.scrollHeight,behavior:"smooth"});
 }
-function msgEl(m,i){
+function msgEl(m,i,last){
   var L=t(),w=document.createElement("div");
   w.className="msg "+(m.role==="user"?"u":"a");
   var who=document.createElement("div");who.className="who";who.textContent=m.role==="user"?L.you:L.bot;
@@ -272,14 +319,13 @@ function msgEl(m,i){
     var cp=document.createElement("button");cp.type="button";cp.textContent=L.copy;
     cp.onclick=function(){navigator.clipboard&&navigator.clipboard.writeText(m.content).then(function(){cp.textContent=L.copied;setTimeout(function(){cp.textContent=L.copy},1500)})};
     acts.appendChild(cp);
-    if(i===cur().msgs.length-1){var rm=document.createElement("button");rm.type="button";rm.textContent="＋ "+L.memTitle;
+    if(last){var rm=document.createElement("button");rm.type="button";rm.textContent="＋ "+L.memTitle;
       rm.onclick=function(){openMem(m.content.slice(0,180))};acts.appendChild(rm)}
     w.appendChild(acts);
   }
   return w;
 }
-function push(role,content){
-  var c=cur()||newChat();
+function pushTo(c,role,content){
   c.msgs.push({role:role,content:content});
   if(!c.title&&role==="user")c.title=content.slice(0,60);
   c.ts=Date.now();save(K.chats,S.chats);
@@ -303,7 +349,7 @@ async function send(text){
   if(left()<=0){fail(t().exhausted);return}
   var c=cur()||newChat();
   S.err="";
-  push("user",text);
+  pushTo(c,"user",text);
   S.use={d:today(),n:S.use.d===today()?S.use.n+1:1};save(K.use,S.use);renderMeter();
   $("input").value="";autoGrow();
   renderMsgs();
@@ -316,7 +362,7 @@ async function send(text){
   var acc="",model="";
   try{
     var res=await fetch(API+"/api/chat",{method:"POST",headers:{"content-type":"application/json"},signal:S.abort.signal,
-      body:JSON.stringify({lang:S.lang,messages:hist,memory:S.mem.join("؛ ")})});
+      body:JSON.stringify({lang:S.lang,tab:S.tab,messages:hist,memory:S.mem.join("؛ ")})});
     if(!res.ok){
       var j={};try{j=await res.json()}catch(e){}
       throw new Error(j.code==="capacity"?"capacity":(j.code==="rate"?"rate":"net"));
@@ -343,9 +389,9 @@ async function send(text){
     else S.err=t().errNet+" ("+String(code).slice(0,60)+")";
   }
   setBusy(false);S.abort=null;
-  if(acc){push("assistant",acc);}
+  if(acc){pushTo(c,"assistant",acc);}
   else{w.remove()}
-  renderMsgs();
+  if(S.tab===c.tab)renderMsgs();
 }
 function sheet(html){$("sheetBox").innerHTML=html;$("sheet").hidden=false}
 function closeSheet(){$("sheet").hidden=true}
@@ -370,23 +416,24 @@ function openHist(){
   var L=t(),h='<h2>'+esc(L.histTitle)+'</h2><p class="sub">'+esc(L.histSub)+"</p>";
   if(!S.chats.length)h+='<p class="sub">'+esc(L.histEmpty)+"</p>";
   S.chats.forEach(function(c){
-    h+='<div class="histitem"><button class="t" data-open="'+c.id+'">'+esc(c.title||L.newChat)+'</button><button class="del" data-rm="'+c.id+'">✕</button></div>';
+    h+='<div class="histitem"><button class="t" data-open="'+c.id+'"><small style="color:var(--muted)">'+esc(tabDef(c.tab)[1])+' · </small>'+esc(c.title||L.newChat)+'</button><button class="del" data-rm="'+c.id+'">✕</button></div>';
   });
   h+='<div class="addrow"><button id="hNew" style="flex:1">'+esc(L.newChat)+'</button><button id="hExp" style="background:var(--panel2);color:var(--text)">'+esc(L.export)+"</button></div>";
   h+='<div class="addrow"><button id="hClose" style="background:var(--panel2);color:var(--text);flex:1">'+esc(L.close)+"</button></div>";
   sheet(h);
   Array.prototype.forEach.call(document.querySelectorAll("[data-open]"),function(b){
-    b.onclick=function(){S.id=b.getAttribute("data-open");closeSheet();renderMsgs()};
+    b.onclick=function(){var id=b.getAttribute("data-open");for(var i=0;i<S.chats.length;i++)if(S.chats[i].id===id){S.tab=S.chats[i].tab||"advice";S.active[S.tab]=id;save(K.tab,S.tab);save(K.active,S.active)}closeSheet();renderTabs();renderMsgs()};
   });
   Array.prototype.forEach.call(document.querySelectorAll("[data-rm]"),function(b){
     b.onclick=function(){
       var id=b.getAttribute("data-rm");
       S.chats=S.chats.filter(function(c){return c.id!==id});
-      if(S.id===id)S.id=S.chats[0]?S.chats[0].id:null;
+      Object.keys(S.active).forEach(function(k){if(S.active[k]===id)delete S.active[k]});
+      save(K.active,S.active);
       save(K.chats,S.chats);renderMsgs();openHist();
     };
   });
-  $("hNew").onclick=function(){newChat();closeSheet()};
+  $("hNew").onclick=function(){newChat();closeSheet();renderMsgs()};
   $("hClose").onclick=closeSheet;
   $("hExp").onclick=function(){
     var c=cur();if(!c)return;
@@ -401,7 +448,10 @@ function init(){
   var saved=load(K.lang,null);
   var nav=(navigator.language||"ar").toLowerCase();
   applyLang(saved||(nav.indexOf("ar")===0?"ar":"en"));
-  S.id=S.chats[0]?S.chats[0].id:null;
+  S.tab=load(K.tab,"advice");S.active=load(K.active,{});
+  S.chats.forEach(function(c){if(!c.tab)c.tab="advice"});
+  if(!S.active[S.tab]&&S.chats.length){for(var i=0;i<S.chats.length;i++){if(S.chats[i].tab===S.tab){S.active[S.tab]=S.chats[i].id;break}}}
+  renderTabs();
   renderMsgs();
   $("form").addEventListener("submit",function(e){e.preventDefault();
     if(S.busy&&S.abort){S.abort.abort();return}
@@ -410,7 +460,7 @@ function init(){
   $("input").addEventListener("keydown",function(e){
     if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();if(!S.busy)send($("input").value)}});
   $("btnLang").onclick=function(){applyLang(S.lang==="ar"?"en":"ar")};
-  $("btnNew").onclick=function(){newChat();$("input").focus()};
+  $("btnNew").onclick=function(){newChat();renderMsgs();$("input").focus()};
   $("btnMem").onclick=function(){openMem()};
   $("btnHist").onclick=openHist;
   $("btnClear").onclick=function(){var c=cur();if(!c)return;c.msgs=[];c.title="";save(K.chats,S.chats);renderMsgs()};
