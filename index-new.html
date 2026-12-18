@@ -1,0 +1,434 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>رافائيل — محادثة ذكية مجانية بالعربية أولا | Raphael AI</title>
+<meta name="description" content="محادثة ذكاء اصطناعي مجانية بدون حساب، بالعربية أولا: واجهة عربية كاملة، عداد رسائل ظاهر، وذاكرة تبقى في متصفحك.">
+<link rel="canonical" href="https://raphaelai.xyz/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0b0e12">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://raphaelai.xyz/">
+<meta property="og:site_name" content="raphaelai">
+<meta property="og:title" content="رافائيل — محادثة ذكية مجانية بالعربية أولا">
+<meta property="og:description" content="مجاني، بدون حساب، وبالعربية أولا. محادثاتك وذاكرتك تبقى في متصفحك.">
+<meta name="twitter:card" content="summary">
+<style>
+:root{--bg:#0b0e12;--panel:#12171e;--panel2:#171e27;--line:#222c38;--text:#e9eff7;--muted:#8ea0b5;--accent:#ffb84d;--accent2:#ff8a3d;--bad:#ff7a7a}
+*{box-sizing:border-box}html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--text);font-family:"Segoe UI",system-ui,-apple-system,"Noto Sans Arabic",Tahoma,Arial,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+a{color:var(--accent)}
+.app{display:flex;flex-direction:column;min-height:100dvh;max-width:860px;margin:0 auto}
+header{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:8px;padding:10px 14px;background:rgba(11,14,18,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:9px;font-weight:700}
+.mark{width:28px;height:28px;border-radius:9px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:grid;place-items:center;color:#1a1206;font-weight:800}
+.brand small{display:block;font-size:11px;color:var(--muted);font-weight:500}
+.spacer{flex:1}
+.ibtn{width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:var(--panel);display:grid;place-items:center;font-size:15px;color:var(--muted)}
+.ibtn:hover{color:var(--text);border-color:#33414f}
+main{flex:1;padding:0 14px 8px}
+.hero{padding:24px 2px 6px}
+.hero h1{font-size:clamp(23px,6vw,33px);line-height:1.28;margin:0 0 10px;letter-spacing:-.02em}
+.hero p{margin:0 0 14px;color:var(--muted);max-width:52ch}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.badge{font-size:12.5px;color:var(--muted);border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:5px 11px}
+.meter{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:18px}
+.meter .top{display:flex;justify-content:space-between;font-size:13.5px;margin-bottom:8px;gap:10px}
+.bar{height:6px;border-radius:99px;background:#1d2632;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));width:100%;transition:width .4s}
+.meter .note{font-size:11.5px;color:var(--muted);margin-top:8px}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:20px}
+.card{text-align:start;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 13px}
+.card:hover{border-color:#3a4a5c}
+.card b{display:block;font-size:14.5px;margin-bottom:3px}
+.card span{font-size:12.5px;color:var(--muted);line-height:1.45}
+#msgs{display:flex;flex-direction:column;gap:16px;padding:6px 0 10px}
+.msg .who{font-size:11.5px;color:var(--muted)}
+.msg .body{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:12px 14px;font-size:15px;overflow-wrap:anywhere}
+.msg.u .body{background:var(--panel2);border-color:#2a3644}
+.msg .body p{margin:0 0 10px;unicode-bidi:plaintext;text-align:start}
+.msg .body p:last-child{margin-bottom:0}
+.msg .body ul,.msg .body ol{margin:0 0 10px;padding-inline-start:20px}
+.msg .body li{margin:3px 0;unicode-bidi:plaintext}
+.msg .body pre{background:#0a0f15;border:1px solid var(--line);border-radius:10px;padding:11px;overflow:auto;margin:0 0 10px;direction:ltr;text-align:left}
+.msg .body code{font-family:ui-monospace,Menlo,monospace;font-size:13px}
+.msg .body :not(pre)>code{background:#0a0f15;border:1px solid var(--line);border-radius:6px;padding:1px 5px}
+.msg .acts{display:flex;gap:6px;font-size:12px;color:var(--muted);margin-top:4px}
+.msg .acts button{padding:3px 8px;border-radius:8px;border:1px solid transparent}
+.msg .acts button:hover{border-color:var(--line);color:var(--text)}
+.typing i{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--accent);margin-inline-end:3px;animation:bl 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes bl{0%,80%,100%{opacity:.25}40%{opacity:1}}
+.err{color:var(--bad);font-size:13.5px}
+footer{position:sticky;bottom:0;z-index:20;background:linear-gradient(180deg,rgba(11,14,18,.2),var(--bg) 32%);padding:8px 14px calc(12px + env(safe-area-inset-bottom))}
+.composer{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:8px 8px 8px 12px;display:flex;align-items:flex-end;gap:8px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.composer textarea{flex:1;background:transparent;border:0;outline:0;color:var(--text);font:inherit;font-size:15.5px;resize:none;max-height:160px;padding:9px 0;line-height:1.5}
+.composer textarea::placeholder{color:#6d7f93}
+.send{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#20160a;display:grid;place-items:center;font-size:17px;font-weight:700;flex:0 0 auto}
+.send[disabled]{opacity:.45;cursor:not-allowed}
+.mini{width:38px;height:38px;border-radius:12px;border:1px solid var(--line);color:var(--muted);display:grid;place-items:center;flex:0 0 auto}
+.mini.on{color:#20160a;background:var(--accent);border-color:var(--accent)}
+.hint{font-size:11.5px;color:#6d7f93;text-align:center;margin-top:7px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.hint button{color:#8ea0b5;text-decoration:underline;text-underline-offset:2px}
+.sheet{position:fixed;inset:0;z-index:40;background:rgba(4,6,9,.6);display:flex;align-items:flex-end;justify-content:center}
+.sheet[hidden]{display:none}
+.sheet .box{width:100%;max-width:640px;max-height:82dvh;overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:20px 20px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom))}
+.sheet h2{margin:0 0 4px;font-size:17px}
+.sheet .sub{color:var(--muted);font-size:13px;margin:0 0 14px}
+.memitem{display:flex;gap:8px;align-items:center;background:var(--panel2);border:1px solid var(--line);border-radius:11px;padding:9px 11px;margin-bottom:8px;font-size:14px}
+.memitem span{flex:1;overflow-wrap:anywhere}
+.memitem button{color:var(--muted);font-size:16px}
+.addrow{display:flex;gap:8px;margin-top:12px}
+.addrow input{flex:1;background:var(--panel2);border:1px solid var(--line);border-radius:11px;padding:11px 12px;color:var(--text);font:inherit;font-size:14px;outline:0}
+.addrow button{background:var(--accent);color:#20160a;border-radius:11px;padding:0 16px;font-weight:700}
+.histitem{display:flex;gap:8px;align-items:center;padding:10px 4px;border-bottom:1px solid var(--line)}
+.histitem button.t{flex:1;text-align:start;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.faq{margin:26px 0 6px;border-top:1px solid var(--line);padding-top:16px}
+.faq h2{font-size:15px;color:var(--muted);font-weight:600;margin:0 0 10px}
+.faq details{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:11px 13px;margin-bottom:8px}
+.faq summary{cursor:pointer;font-weight:600;font-size:14px}
+.faq p{color:var(--muted);font-size:13.5px;margin:8px 0 0}
+.legal{color:#6d7f93;font-size:11.5px;text-align:center;margin:14px 0 4px;line-height:1.6}
+@media(min-width:720px){.cards{grid-template-columns:repeat(4,1fr)}}
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="brand"><span class="mark">ر</span><span id="brandName">رافائيل<small id="brandSub"></small></span></div>
+    <div class="spacer"></div>
+    <button class="ibtn" id="btnMem" aria-label="memory">◎</button>
+    <button class="ibtn" id="btnHist" aria-label="chats">☰</button>
+    <button class="ibtn" id="btnNew" aria-label="new chat">+</button>
+    <button class="ibtn" id="btnLang" aria-label="language">EN</button>
+  </header>
+  <main>
+    <section class="hero" id="hero">
+      <h1 id="h1"></h1>
+      <p id="lede"></p>
+      <div class="badges"><span class="badge" id="b1"></span><span class="badge" id="b2"></span><span class="badge" id="b3"></span></div>
+      <div class="meter">
+        <div class="top"><span id="meterLbl"></span><b id="meterNum"></b></div>
+        <div class="bar"><i id="meterBar"></i></div>
+        <div class="note" id="meterNote"></div>
+      </div>
+      <div class="cards" id="cards"></div>
+    </section>
+    <div id="msgs" role="log" aria-live="polite"></div>
+    <section class="faq"><h2 id="faqTitle"></h2><div id="faqBody"></div></section>
+    <p class="legal" id="legal"></p>
+  </main>
+  <footer>
+    <form class="composer" id="form">
+      <button class="mini" id="mic" type="button" aria-label="voice" hidden>🎙</button>
+      <textarea id="input" rows="1" autocomplete="off"></textarea>
+      <button class="send" id="send" type="submit" aria-label="send">↑</button>
+    </form>
+    <div class="hint"><span id="hintText"></span><button id="btnClear" type="button"></button></div>
+  </footer>
+</div>
+<div class="sheet" id="sheet" hidden><div class="box" id="sheetBox"></div></div>
+<script>
+(function(){"use strict";
+var API="https://raphaelai-api.salatrir.workers.dev",LIMIT=25;
+var $=function(i){return document.getElementById(i)};
+var K={chats:"rl3_chats",mem:"rl3_mem",use:"rl3_use",lang:"rl3_lang"};
+var T={
+ar:{brand:"رافائيل",sub:"محادثة مجانية بالعربية أولا",lang:"EN",
+h1:"اسأل أي شيء، واحصل على الجواب بالعربية.",
+lede:"مجاني وبدون حساب. تفتح، تسأل، تحصل على الجواب. محادثاتك تبقى في متصفحك، والذاكرة تحفظ فقط ما تختار أن يُحفظ.",
+b1:"بدون تسجيل",b2:"عداد ظاهر قبل أن تبدأ",b3:"يتذكرك بين المحادثات",
+meterLbl:"رسائلك المتبقية اليوم",meterNote:"القدرة المجانية مشتركة بين كل الزوار وتُصفَّر الساعة 00:00 UTC. حين تضيق، ينتقل الموقع تلقائيا إلى محرك أصغر بدل أن يتوقف في منتصف الجواب.",
+cards:[["رسالة إدارية","طلب أو شكوى أو توكيل جاهز للنسخ"],["صحّح نصي","إنجليزية أو عربية: تصحيح وتوضيح"],["اشرح ببساطة","حوّل نصا صعبا إلى كلام مفهوم"],["ترجم","عربية، فرنسية، إنجليزية"]],
+prompts:["اكتب لي طلبا إداريا موجزا إلى المقاطعة حول تصحيح عنواني، جاهزا للنسخ.","صحّح هذا النص الإنجليزي وأعد كتابته بأسلوب مهني، ثم اشرح الأخطاء في سطرين: ","اشرح لي هذا النص بكلمات بسيطة، كأنني لست متخصصا: ","ترجم هذا النص إلى العربية بأسلوب رسمي واضح: "],
+ph:"اكتب سؤالك هنا…",you:"أنت",bot:"رافائيل",stop:"إيقاف",copy:"نسخ",copied:"تم النسخ",
+memTitle:"الذاكرة",memSub:"ما تضيفه هنا يُرسل مع كل رسالة كي يتذكرك المساعد. يبقى في متصفحك ولا يُحفظ على أي سيرفر، ويمكنك حذفه في أي وقت.",
+memEmpty:"لا شيء بعد. أضف اسما أو مدينة أو أسلوبا تريده في الجواب.",memAdd:"أضف",memPh:"مثال: اسمي يونس، من مراكش، أفضّل جوابا قصيرا",
+histTitle:"المحادثات",histSub:"محفوظة في هذا المتصفح فقط. لا حساب ولا سيرفر.",histEmpty:"لا محادثات محفوظة بعد.",newChat:"محادثة جديدة",export:"تنزيل المحادثة",del:"حذف",close:"إغلاق",
+quota:"متبقي {n} من {L}",exhausted:"انتهت رسائلك لليوم. تعود بعد 00:00 UTC.",
+errCapacity:"نفدت القدرة المجانية لليوم على الموقع كله. تعود الساعة 00:00 UTC.",errRate:"رسائل كثيرة من هذا الاتصال. جرّب بعد قليل.",errNet:"تعذر الاتصال بالخادم. تحقق من الشبكة وأعد المحاولة.",
+faqTitle:"أسئلة",
+faq:[["هل هو مجاني فعلا؟","نعم، ولا يوجد شيء للشراء. الموقع يعمل على قدرة استدلال مجانية محدودة يوميا، لذلك ترى عداد رسائلك قبل أن تبدأ."],["ما الذي يميزه عن المواقع الأخرى؟","ثلاثة أشياء: واجهة عربية أولا مكتوبة للاتجاه من اليمين إلى اليسار بشكل صحيح، وعداد ظاهر بدل حد مخفي تصطدم به في منتصف المحادثة، وذاكرة تبقى في متصفحك بدون حساب."],["أين تذهب محادثاتي؟","تبقى في متصفحك. نص رسالتك يُرسل إلى محرك الذكاء الاصطناعي لتوليد الجواب فقط، ولا نحتفظ به على أي سيرفر ولا نربطه بحساب."],["هل الأجوبة موثوقة؟","تُولَّد آليا وقد تخطئ، خصوصا في الأرقام والقوانين والمواعيد. تحقق من أي معلومة مهمة قبل استعمالها في معاملة رسمية."]],
+legal:"رافائيل أداة مجانية بدون حساب. الأجوبة تُولَّد آليا وقد تخطئ. لا ترسل معلومات حساسة لا تريد أن تمر عبر خدمة خارجية.",
+hint:"محادثاتك في متصفحك فقط.",clear:"امسح المحادثة",mic:"إدخال صوتي",micNo:"المتصفح لا يدعم الإدخال الصوتي",listening:"جاري الاستماع…",engine:"المحرك"},
+en:{brand:"Raphael",sub:"Free chat, Arabic first",lang:"ع",
+h1:"Ask anything, get the answer.",
+lede:"Free and account-free. Open it, ask, get the answer. Your chats stay in this browser, and memory keeps only what you choose to keep.",
+b1:"No sign-up",b2:"Limit shown before you start",b3:"Remembers you across chats",
+meterLbl:"Messages left today",meterNote:"The free capacity is shared by every visitor and resets at 00:00 UTC. When it gets tight the site steps down to a smaller engine instead of stopping mid-answer.",
+cards:[["Admin letter","A request, complaint or power of attorney, ready to copy"],["Fix my text","English or Arabic: correct it and explain"],["Explain simply","Turn a hard text into plain words"],["Translate","Arabic, French, English"]],
+prompts:["Write a short formal letter to my local council asking them to correct my address, ready to copy.","Correct this English text and rewrite it in a professional tone, then explain the mistakes in two lines: ","Explain this text in plain words, as if I am not a specialist: ","Translate this text into clear formal Arabic: "],
+ph:"Type your question…",you:"You",bot:"Raphael",stop:"Stop",copy:"Copy",copied:"Copied",
+memTitle:"Memory",memSub:"What you add here is sent with every message so the assistant remembers you. It stays in your browser, never on a server, and you can delete it any time.",
+memEmpty:"Nothing yet. Add a name, a city, or the style of answer you want.",memAdd:"Add",memPh:"e.g. my name is Younes, from Marrakech, keep answers short",
+histTitle:"Chats",histSub:"Saved in this browser only. No account, no server.",histEmpty:"No saved chats yet.",newChat:"New chat",export:"Download chat",del:"Delete",close:"Close",
+quota:"{n} of {L} left",exhausted:"Your messages for today are used up. They reset at 00:00 UTC.",
+errCapacity:"The site's free capacity for today is used up. It returns at 00:00 UTC.",errRate:"Too many messages from this connection. Try again shortly.",errNet:"Could not reach the server. Check your connection and try again.",
+faqTitle:"Questions",
+faq:[["Is it really free?","Yes, and there is nothing to buy. The site runs on a limited daily free inference allowance, so you see your message counter before you start."],["What makes it different?","Three things: the interface is Arabic-first with real right-to-left layout, the limit is shown instead of being a hidden wall mid-conversation, and memory stays in your browser with no account."],["Where do my chats go?","They stay in your browser. Your message text goes to the AI engine only to produce the answer; no copy is kept on a server and it is linked to no account."],["Can I trust the answers?","Answers are generated automatically and can be wrong, especially numbers, law and dates. Check anything that matters before using it in an official transaction."]],
+legal:"Raphael is a free tool with no account. Answers are generated automatically and can be wrong. Do not send sensitive information you would not want to pass through an external service.",
+hint:"Your chats stay in this browser.",clear:"Clear this chat",mic:"Voice input",micNo:"This browser does not support voice input",listening:"Listening…",engine:"Engine"}
+};
+var S={lang:"ar",chats:[],id:null,mem:[],use:{d:"",n:0},busy:false,abort:null};
+function t(){return T[S.lang]}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function load(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
+function save(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+function today(){return new Date().toISOString().slice(0,10)}
+function md(src){
+  var h=esc(src).replace(/\r/g,"");
+  h=h.replace(/```([a-zA-Z0-9+#-]*)\n?([\s\S]*?)```/g,function(_,l,c){return "<pre><code>"+c.replace(/\n$/,"")+"</code></pre>"});
+  h=h.replace(/`([^`\n]+)`/g,"<code>$1</code>");
+  h=h.replace(/\*\*([^*\n]+)\*\*/g,"<strong>$1</strong>");
+  h=h.replace(/(^|[\s(])(https?:\/\/[^\s<)]+)/g,function(_,p,u){return p+'<a href="'+u+'" target="_blank" rel="noopener nofollow">'+u+'</a>'});
+  var out=[],buf=[],list=null;
+  function flushP(){if(buf.length){out.push("<p>"+buf.join("<br>")+"</p>");buf=[]}}
+  function flushL(){if(list){out.push("<"+list+">"+listIt.join("")+"</"+list+">");list=null;listIt=[]}}
+  var listIt=[];
+  h.split("\n").forEach(function(line){
+    var m;
+    if(/^\s*```/.test(line)){return}
+    if((m=line.match(/^\s*[-*•]\s+(.*)$/))){flushP();if(list!=="ul"){flushL();list="ul"}listIt.push("<li>"+m[1]+"</li>");return}
+    if((m=line.match(/^\s*\d+[.)]\s+(.*)$/))){flushP();if(list!=="ol"){flushL();list="ol"}listIt.push("<li>"+m[1]+"</li>");return}
+    if(/^\s*$/.test(line)){flushP();flushL();return}
+    if(/^\s*#{1,4}\s+/.test(line)){flushP();flushL();out.push("<p><strong>"+line.replace(/^\s*#+\s+/,"")+"</strong></p>");return}
+    flushL();buf.push(line);
+  });
+  flushP();flushL();
+  return out.join("");
+}
+function applyLang(code){
+  S.lang=T[code]?code:"ar";
+  save(K.lang,S.lang);
+  var L=t();
+  document.documentElement.lang=S.lang;
+  document.documentElement.dir=S.lang==="ar"?"rtl":"ltr";
+  $("brandName").firstChild.nodeValue=L.brand;
+  $("brandSub").textContent=L.sub;
+  $("h1").textContent=L.h1;
+  $("lede").textContent=L.lede;
+  $("b1").textContent=L.b1;$("b2").textContent=L.b2;$("b3").textContent=L.b3;
+  $("meterLbl").textContent=L.meterLbl;
+  $("meterNote").textContent=L.meterNote;
+  $("input").placeholder=L.ph;
+  $("btnLang").textContent=L.lang;
+  $("faqTitle").textContent=L.faqTitle;
+  $("legal").textContent=L.legal;
+  $("hintText").textContent=L.hint;
+  $("btnClear").textContent=L.clear;
+  $("mic").title=L.mic;
+  var cb=$("cards");cb.innerHTML="";
+  L.cards.forEach(function(c,i){
+    var b=document.createElement("button");b.type="button";b.className="card";
+    b.innerHTML="<b>"+esc(c[0])+"</b><span>"+esc(c[1])+"</span>";
+    b.onclick=function(){$("input").value=L.prompts[i];$("input").focus();autoGrow()};
+    cb.appendChild(b);
+  });
+  var fb=$("faqBody");fb.innerHTML="";
+  L.faq.forEach(function(q){
+    var d=document.createElement("details");
+    d.innerHTML="<summary>"+esc(q[0])+"</summary><p>"+esc(q[1])+"</p>";
+    fb.appendChild(d);
+  });
+  renderMeter();
+  renderMsgs();
+}
+function left(){
+  if(S.use.d!==today()){S.use={d:today(),n:0};save(K.use,S.use)}
+  return Math.max(0,LIMIT-S.use.n);
+}
+function renderMeter(){
+  var n=left(),L=t();
+  $("meterNum").textContent=L.quota.replace("{n}",n).replace("{L}",LIMIT);
+  $("meterBar").style.width=Math.round(n/LIMIT*100)+"%";
+}
+function cur(){for(var i=0;i<S.chats.length;i++)if(S.chats[i].id===S.id)return S.chats[i];return null}
+function newChat(){
+  var c={id:"c"+Date.now(),title:"",ts:Date.now(),msgs:[]};
+  S.chats.unshift(c);S.id=c.id;save(K.chats,S.chats);renderMsgs();return c;
+}
+function renderMsgs(){
+  var box=$("msgs"),L=t(),c=cur();
+  box.innerHTML="";
+  var has=c&&c.msgs.length;
+  $("hero").style.display=has?"none":"block";
+  if(!has)return;
+  c.msgs.forEach(function(m,i){box.appendChild(msgEl(m,i))});
+  window.scrollTo({top:document.body.scrollHeight,behavior:"smooth"});
+}
+function msgEl(m,i){
+  var L=t(),w=document.createElement("div");
+  w.className="msg "+(m.role==="user"?"u":"a");
+  var who=document.createElement("div");who.className="who";who.textContent=m.role==="user"?L.you:L.bot;
+  var body=document.createElement("div");body.className="body";
+  if(m.role==="user"){body.textContent=m.content;body.setAttribute("dir","auto")}
+  else{body.innerHTML=md(m.content||"")}
+  w.appendChild(who);w.appendChild(body);
+  if(m.role==="assistant"&&m.content){
+    var acts=document.createElement("div");acts.className="acts";
+    var cp=document.createElement("button");cp.type="button";cp.textContent=L.copy;
+    cp.onclick=function(){navigator.clipboard&&navigator.clipboard.writeText(m.content).then(function(){cp.textContent=L.copied;setTimeout(function(){cp.textContent=L.copy},1500)})};
+    acts.appendChild(cp);
+    if(i===cur().msgs.length-1){var rm=document.createElement("button");rm.type="button";rm.textContent="＋ "+L.memTitle;
+      rm.onclick=function(){openMem(m.content.slice(0,180))};acts.appendChild(rm)}
+    w.appendChild(acts);
+  }
+  return w;
+}
+function push(role,content){
+  var c=cur()||newChat();
+  c.msgs.push({role:role,content:content});
+  if(!c.title&&role==="user")c.title=content.slice(0,60);
+  c.ts=Date.now();save(K.chats,S.chats);
+  return c;
+}
+function fail(msg){
+  var box=$("msgs"),d=document.createElement("div");
+  d.className="msg a";d.innerHTML='<div class="body err">'+esc(msg)+"</div>";
+  box.appendChild(d);
+  window.scrollTo({top:document.body.scrollHeight,behavior:"smooth"});
+}
+function autoGrow(){var el=$("input");el.style.height="auto";el.style.height=Math.min(el.scrollHeight,160)+"px"}
+function setBusy(b){
+  S.busy=b;var btn=$("send");
+  btn.textContent=b?"■":"↑";
+  btn.setAttribute("aria-label",b?t().stop:"send");
+}
+async function send(text){
+  text=(text||"").trim();
+  if(!text||S.busy)return;
+  if(left()<=0){fail(t().exhausted);return}
+  var c=cur()||newChat();
+  push("user",text);
+  S.use={d:today(),n:S.use.d===today()?S.use.n+1:1};save(K.use,S.use);renderMeter();
+  $("input").value="";autoGrow();
+  renderMsgs();
+  var box=$("msgs"),w=document.createElement("div");
+  w.className="msg a";w.innerHTML='<div class="who">'+esc(t().bot)+'</div><div class="body typing"><i></i><i></i><i></i></div>';
+  box.appendChild(w);
+  var bodyEl=w.querySelector(".body");
+  var hist=c.msgs.filter(function(m){return m.content}).map(function(m){return {role:m.role,content:m.content}});
+  setBusy(true);S.abort=new AbortController();
+  var acc="",model="";
+  try{
+    var res=await fetch(API+"/api/chat",{method:"POST",headers:{"content-type":"application/json"},signal:S.abort.signal,
+      body:JSON.stringify({lang:S.lang,messages:hist,memory:S.mem.join("؛ ")})});
+    if(!res.ok){
+      var j={};try{j=await res.json()}catch(e){}
+      throw new Error(j.code==="capacity"?"capacity":(j.code==="rate"?"rate":"net"));
+    }
+    var rd=res.body.getReader(),dec=new TextDecoder(),buf="";
+    for(;;){
+      var r=await rd.read();if(r.done)break;
+      buf+=dec.decode(r.value,{stream:true});
+      var parts=buf.split("\n\n");buf=parts.pop()||"";
+      for(var k=0;k<parts.length;k++){
+        var line=parts[k].trim();if(line.indexOf("data:")!==0)continue;
+        var o;try{o=JSON.parse(line.slice(5).trim())}catch(e){continue}
+        if(o.model){model=o.model}
+        if(o.d){acc+=o.d;bodyEl.className="body";bodyEl.innerHTML=md(acc);
+          if(o.d.length>40)window.scrollTo({top:document.body.scrollHeight})}
+        if(o.error){throw new Error(o.error==="capacity"?"capacity":"net")}
+      }
+    }
+  }catch(e){
+    var code=e&&e.message;
+    if(code==="capacity")fail(t().errCapacity);
+    else if(code==="rate")fail(t().errRate);
+    else if(!(e&&e.name==="AbortError"))fail(t().errNet);
+  }
+  setBusy(false);S.abort=null;
+  if(acc){push("assistant",acc);}
+  else{w.remove()}
+  renderMsgs();
+}
+function sheet(html){$("sheetBox").innerHTML=html;$("sheet").hidden=false}
+function closeSheet(){$("sheet").hidden=true}
+function openMem(prefill){
+  var L=t(),h='<h2>'+esc(L.memTitle)+'</h2><p class="sub">'+esc(L.memSub)+"</p>";
+  if(!S.mem.length)h+='<p class="sub">'+esc(L.memEmpty)+"</p>";
+  S.mem.forEach(function(m,i){h+='<div class="memitem"><span dir="auto">'+esc(m)+'</span><button data-del="'+i+'" aria-label="delete">✕</button></div>'});
+  h+='<div class="addrow"><input id="memInput" dir="auto" placeholder="'+esc(L.memPh)+'" value="'+esc(prefill||"")+'"><button id="memAdd">'+esc(L.memAdd)+"</button></div>";
+  h+='<div class="addrow"><button id="memClose" style="background:var(--panel2);color:var(--text);flex:1">'+esc(L.close)+"</button></div>";
+  sheet(h);
+  $("memAdd").onclick=function(){
+    var v=$("memInput").value.trim();if(!v)return;
+    S.mem.push(v.slice(0,200));save(K.mem,S.mem);openMem();
+  };
+  $("memInput").addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();$("memAdd").click()}});
+  $("memClose").onclick=closeSheet;
+  Array.prototype.forEach.call(document.querySelectorAll("[data-del]"),function(b){
+    b.onclick=function(){S.mem.splice(+b.getAttribute("data-del"),1);save(K.mem,S.mem);openMem()};
+  });
+}
+function openHist(){
+  var L=t(),h='<h2>'+esc(L.histTitle)+'</h2><p class="sub">'+esc(L.histSub)+"</p>";
+  if(!S.chats.length)h+='<p class="sub">'+esc(L.histEmpty)+"</p>";
+  S.chats.forEach(function(c){
+    h+='<div class="histitem"><button class="t" data-open="'+c.id+'">'+esc(c.title||L.newChat)+'</button><button class="del" data-rm="'+c.id+'">✕</button></div>';
+  });
+  h+='<div class="addrow"><button id="hNew" style="flex:1">'+esc(L.newChat)+'</button><button id="hExp" style="background:var(--panel2);color:var(--text)">'+esc(L.export)+"</button></div>";
+  h+='<div class="addrow"><button id="hClose" style="background:var(--panel2);color:var(--text);flex:1">'+esc(L.close)+"</button></div>";
+  sheet(h);
+  Array.prototype.forEach.call(document.querySelectorAll("[data-open]"),function(b){
+    b.onclick=function(){S.id=b.getAttribute("data-open");closeSheet();renderMsgs()};
+  });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-rm]"),function(b){
+    b.onclick=function(){
+      var id=b.getAttribute("data-rm");
+      S.chats=S.chats.filter(function(c){return c.id!==id});
+      if(S.id===id)S.id=S.chats[0]?S.chats[0].id:null;
+      save(K.chats,S.chats);renderMsgs();openHist();
+    };
+  });
+  $("hNew").onclick=function(){newChat();closeSheet()};
+  $("hClose").onclick=closeSheet;
+  $("hExp").onclick=function(){
+    var c=cur();if(!c)return;
+    var txt=c.msgs.map(function(m){return (m.role==="user"?"You: ":"AI: ")+m.content}).join("\n\n");
+    var a=document.createElement("a");
+    a.href=URL.createObjectURL(new Blob([txt],{type:"text/plain;charset=utf-8"}));
+    a.download="raphaelai-chat.txt";a.click();
+  };
+}
+function init(){
+  S.chats=load(K.chats,[]);S.mem=load(K.mem,[]);S.use=load(K.use,{d:"",n:0});
+  var saved=load(K.lang,null);
+  var nav=(navigator.language||"ar").toLowerCase();
+  applyLang(saved||(nav.indexOf("ar")===0?"ar":"en"));
+  S.id=S.chats[0]?S.chats[0].id:null;
+  renderMsgs();
+  $("form").addEventListener("submit",function(e){e.preventDefault();
+    if(S.busy&&S.abort){S.abort.abort();return}
+    send($("input").value)});
+  $("input").addEventListener("input",autoGrow);
+  $("input").addEventListener("keydown",function(e){
+    if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();if(!S.busy)send($("input").value)}});
+  $("btnLang").onclick=function(){applyLang(S.lang==="ar"?"en":"ar")};
+  $("btnNew").onclick=function(){newChat();$("input").focus()};
+  $("btnMem").onclick=function(){openMem()};
+  $("btnHist").onclick=openHist;
+  $("btnClear").onclick=function(){var c=cur();if(!c)return;c.msgs=[];c.title="";save(K.chats,S.chats);renderMsgs()};
+  $("sheet").addEventListener("click",function(e){if(e.target.id==="sheet")closeSheet()});
+  document.addEventListener("keydown",function(e){if(e.key==="Escape")closeSheet()});
+  var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(SR){
+    var mic=$("mic");mic.hidden=false;var rec=null;
+    mic.onclick=function(){
+      if(rec){rec.stop();return}
+      rec=new SR();rec.lang=S.lang==="ar"?"ar-MA":"en-US";rec.interimResults=false;
+      mic.classList.add("on");
+      rec.onresult=function(e){var s="";for(var i=0;i<e.results.length;i++)s+=e.results[i][0].transcript;$("input").value=s;autoGrow()};
+      rec.onend=function(){mic.classList.remove("on");rec=null};
+      rec.onerror=function(){mic.classList.remove("on");rec=null};
+      try{rec.start()}catch(e){}
+    };
+  }
+}
+init();
+})();
+</script>
+</body>
+</html>
