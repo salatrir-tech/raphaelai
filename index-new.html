@@ -171,7 +171,7 @@ faq:[["Is it really free?","Yes, and there is nothing to buy. The site runs on a
 legal:"Raphael is a free tool with no account. Answers are generated automatically and can be wrong. Do not send sensitive information you would not want to pass through an external service.",
 hint:"Your chats stay in this browser.",clear:"Clear this chat",mic:"Voice input",micNo:"This browser does not support voice input",listening:"Listening…",engine:"Engine"}
 };
-var S={lang:"ar",chats:[],id:null,mem:[],use:{d:"",n:0},busy:false,abort:null};
+var S={lang:"ar",chats:[],id:null,mem:[],use:{d:"",n:0},busy:false,abort:null,err:""};
 function t(){return T[S.lang]}
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 function load(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
@@ -256,6 +256,7 @@ function renderMsgs(){
   $("hero").style.display=has?"none":"block";
   if(!has)return;
   c.msgs.forEach(function(m,i){box.appendChild(msgEl(m,i))});
+  if(S.err){var e=document.createElement("div");e.className="msg a";e.innerHTML='<div class="body err">'+esc(S.err)+"</div>";box.appendChild(e)}
   window.scrollTo({top:document.body.scrollHeight,behavior:"smooth"});
 }
 function msgEl(m,i){
@@ -301,6 +302,7 @@ async function send(text){
   if(!text||S.busy)return;
   if(left()<=0){fail(t().exhausted);return}
   var c=cur()||newChat();
+  S.err="";
   push("user",text);
   S.use={d:today(),n:S.use.d===today()?S.use.n+1:1};save(K.use,S.use);renderMeter();
   $("input").value="";autoGrow();
@@ -335,9 +337,10 @@ async function send(text){
     }
   }catch(e){
     var code=e&&e.message;
-    if(code==="capacity")fail(t().errCapacity);
-    else if(code==="rate")fail(t().errRate);
-    else if(!(e&&e.name==="AbortError"))fail(t().errNet);
+    if(code==="capacity")S.err=t().errCapacity;
+    else if(code==="rate")S.err=t().errRate;
+    else if(e&&e.name==="AbortError")S.err="";
+    else S.err=t().errNet+" ("+String(code).slice(0,60)+")";
   }
   setBusy(false);S.abort=null;
   if(acc){push("assistant",acc);}
