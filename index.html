@@ -146,7 +146,7 @@ var K={chats:"rl3_chats",mem:"rl3_mem",use:"rl3_use",lang:"rl3_lang",tab:"rl3_ta
 var T={
 ar:{brand:"رافائيل",sub:"محادثة مجانية بالعربية أولا",lang:"EN",
 h1:"اسأل أي شيء، واحصل على الجواب بالعربية.",
-lede:"مجاني وبدون حساب. تفتح، تسأل، تحصل على الجواب. محادثاتك تبقى في متصفحك، والذاكرة تحفظ فقط ما تختار أن يُحفظ.",
+lede:"مجاني وبدون حساب. تفتح، تسأل، تحصل على الجواب. المحادثات والذاكرة تبقى على جهازك، ونص رسالتك يذهب إلى المحرك لتوليد الجواب فقط.",
 b1:"بدون تسجيل",b2:"عداد ظاهر قبل أن تبدأ",b3:"يتذكرك بين المحادثات",
 tabs:[
 ["advice","نصيحة","نصيحة شخصية ومشاكل","مشكلة تريد لها حلا عمليا، بخطوات صغيرة",["عندي مشكلة مع جاري وأريد حلا عمليا","أحتاج أن أقرر بين وظيفتين، ساعدني أفكر","أؤجل كل شيء منذ أسابيع، من أين أبدأ؟"]],
@@ -164,18 +164,18 @@ meterLbl:"رسائلك المتبقية اليوم",meterNote:"القدرة ال
 cards:[["رسالة إدارية","طلب أو شكوى أو توكيل جاهز للنسخ"],["صحّح نصي","إنجليزية أو عربية: تصحيح وتوضيح"],["اشرح ببساطة","حوّل نصا صعبا إلى كلام مفهوم"],["ترجم","عربية، فرنسية، إنجليزية"]],
 prompts:["اكتب لي طلبا إداريا موجزا إلى المقاطعة حول تصحيح عنواني، جاهزا للنسخ.","صحّح هذا النص الإنجليزي وأعد كتابته بأسلوب مهني، ثم اشرح الأخطاء في سطرين: ","اشرح لي هذا النص بكلمات بسيطة، كأنني لست متخصصا: ","ترجم هذا النص إلى العربية بأسلوب رسمي واضح: "],
 ph:"اكتب سؤالك هنا…",you:"أنت",bot:"رافائيل",stop:"إيقاف",copy:"نسخ",copied:"تم النسخ",
-memTitle:"الذاكرة",memSub:"ما تضيفه هنا يُرسل مع كل رسالة كي يتذكرك المساعد. يبقى في متصفحك ولا يُحفظ على أي سيرفر، ويمكنك حذفه في أي وقت.",
+memTitle:"الذاكرة",memSub:"ما تضيفه هنا يُرسل مع كل رسالة كي يتذكرك المساعد. يبقى في متصفحك ولا نحتفظ به عندنا، ويمكنك حذفه في أي وقت.",
 memEmpty:"لا شيء بعد. أضف اسما أو مدينة أو أسلوبا تريده في الجواب.",memAdd:"أضف",memPh:"مثال: اسمي يونس، من مراكش، أفضّل جوابا قصيرا",
-histTitle:"المحادثات",histSub:"محفوظة في هذا المتصفح فقط. لا حساب ولا سيرفر.",histEmpty:"لا محادثات محفوظة بعد.",newChat:"محادثة جديدة",export:"تنزيل المحادثة",del:"حذف",close:"إغلاق",
+histTitle:"المحادثات",histSub:"محفوظة في هذا المتصفح فقط، بلا حساب.",histEmpty:"لا محادثات محفوظة بعد.",newChat:"محادثة جديدة",export:"تنزيل المحادثة",del:"حذف",close:"إغلاق",
 quota:"متبقي {n} من {L}",exhausted:"انتهت رسائلك لليوم. تعود بعد 00:00 UTC.",
 errCapacity:"نفدت القدرة المجانية لليوم على الموقع كله. تعود الساعة 00:00 UTC.",errRate:"رسائل كثيرة من هذا الاتصال. جرّب بعد قليل.",errNet:"تعذر الاتصال بالخادم. تحقق من الشبكة وأعد المحاولة.",
 faqTitle:"أسئلة",
-faq:[["هل هو مجاني فعلا؟","نعم، ولا يوجد شيء للشراء. الموقع يعمل على قدرة استدلال مجانية محدودة يوميا، لذلك ترى عداد رسائلك قبل أن تبدأ."],["ما الذي يميزه عن المواقع الأخرى؟","ثلاثة أشياء: واجهة عربية أولا مكتوبة للاتجاه من اليمين إلى اليسار بشكل صحيح، وعداد ظاهر بدل حد مخفي تصطدم به في منتصف المحادثة، وذاكرة تبقى في متصفحك بدون حساب."],["أين تذهب محادثاتي؟","تبقى في متصفحك. نص رسالتك يُرسل إلى محرك الذكاء الاصطناعي لتوليد الجواب فقط، ولا نحتفظ به على أي سيرفر ولا نربطه بحساب."],["هل الأجوبة موثوقة؟","تُولَّد آليا وقد تخطئ، خصوصا في الأرقام والقوانين والمواعيد. تحقق من أي معلومة مهمة قبل استعمالها في معاملة رسمية."]],
+faq:[["هل هو مجاني فعلا؟","نعم، ولا يوجد شيء للشراء. الموقع يعمل على قدرة استدلال مجانية محدودة يوميا، لذلك ترى عداد رسائلك قبل أن تبدأ."],["ما الذي يميزه عن المواقع الأخرى؟","ثلاثة أشياء: واجهة عربية أولا مكتوبة للاتجاه من اليمين إلى اليسار بشكل صحيح، وعداد ظاهر بدل حد مخفي تصطدم به في منتصف المحادثة، وذاكرة تبقى في متصفحك بدون حساب."],["أين تذهب محادثاتي؟","المحادثات المحفوظة تبقى في متصفحك. نص كل رسالة يُرسل إلى Cloudflare Workers AI لتوليد الجواب، وCloudflare تلتزم بعدم الاحتفاظ بمدخلات الاستدلال القياسي ما عدا الاستثناءات المنشورة في سياساتها. نحن لا نحتفظ بنسخة ولا نربطها بحساب."],["هل الأجوبة موثوقة؟","تُولَّد آليا وقد تخطئ، خصوصا في الأرقام والقوانين والمواعيد. تحقق من أي معلومة مهمة قبل استعمالها في معاملة رسمية."]],
 legal:"رافائيل أداة مجانية بدون حساب. الأجوبة تُولَّد آليا وقد تخطئ. لا ترسل معلومات حساسة لا تريد أن تمر عبر خدمة خارجية.",
-hint:"محادثاتك في متصفحك فقط.",clear:"امسح المحادثة",mic:"إدخال صوتي",micNo:"المتصفح لا يدعم الإدخال الصوتي",listening:"جاري الاستماع…",engine:"المحرك"},
+hint:"محادثاتك والمعلومات التي تحفظها تبقى على جهازك. نص كل رسالة يُرسل إلى Cloudflare Workers AI لتوليد الجواب، ولا يُحفظ عندنا شيء بعد ذلك.",clear:"امسح المحادثة",mic:"إدخال صوتي",micNo:"المتصفح لا يدعم الإدخال الصوتي",listening:"جاري الاستماع…",engine:"المحرك"},
 en:{brand:"Raphael",sub:"Free chat, Arabic first",lang:"ع",
 h1:"Ask anything, get the answer.",
-lede:"Free and account-free. Open it, ask, get the answer. Your chats stay in this browser, and memory keeps only what you choose to keep.",
+lede:"Free and account-free. Open it, ask, get the answer. Your chats and memory stay on your device; the text of a message goes to the engine only to produce the answer.",
 b1:"No sign-up",b2:"Limit shown before you start",b3:"Remembers you across chats",
 tabs:[
 ["advice","Advice","Personal advice and problems","A problem you want a practical way out of",["I have a problem with my neighbour and want a practical fix","I have to choose between two jobs, help me think","I have put everything off for weeks, where do I start?"]],
@@ -193,15 +193,15 @@ meterLbl:"Messages left today",meterNote:"The free capacity is shared by every v
 cards:[["Admin letter","A request, complaint or power of attorney, ready to copy"],["Fix my text","English or Arabic: correct it and explain"],["Explain simply","Turn a hard text into plain words"],["Translate","Arabic, French, English"]],
 prompts:["Write a short formal letter to my local council asking them to correct my address, ready to copy.","Correct this English text and rewrite it in a professional tone, then explain the mistakes in two lines: ","Explain this text in plain words, as if I am not a specialist: ","Translate this text into clear formal Arabic: "],
 ph:"Type your question…",you:"You",bot:"Raphael",stop:"Stop",copy:"Copy",copied:"Copied",
-memTitle:"Memory",memSub:"What you add here is sent with every message so the assistant remembers you. It stays in your browser, never on a server, and you can delete it any time.",
+memTitle:"Memory",memSub:"What you add here is sent with every message so the assistant remembers you. It stays in your browser and we keep no copy of it; you can delete it any time.",
 memEmpty:"Nothing yet. Add a name, a city, or the style of answer you want.",memAdd:"Add",memPh:"e.g. my name is Younes, from Marrakech, keep answers short",
-histTitle:"Chats",histSub:"Saved in this browser only. No account, no server.",histEmpty:"No saved chats yet.",newChat:"New chat",export:"Download chat",del:"Delete",close:"Close",
+histTitle:"Chats",histSub:"Saved in this browser only, no account.",histEmpty:"No saved chats yet.",newChat:"New chat",export:"Download chat",del:"Delete",close:"Close",
 quota:"{n} of {L} left",exhausted:"Your messages for today are used up. They reset at 00:00 UTC.",
 errCapacity:"The site's free capacity for today is used up. It returns at 00:00 UTC.",errRate:"Too many messages from this connection. Try again shortly.",errNet:"Could not reach the server. Check your connection and try again.",
 faqTitle:"Questions",
-faq:[["Is it really free?","Yes, and there is nothing to buy. The site runs on a limited daily free inference allowance, so you see your message counter before you start."],["What makes it different?","Three things: the interface is Arabic-first with real right-to-left layout, the limit is shown instead of being a hidden wall mid-conversation, and memory stays in your browser with no account."],["Where do my chats go?","They stay in your browser. Your message text goes to the AI engine only to produce the answer; no copy is kept on a server and it is linked to no account."],["Can I trust the answers?","Answers are generated automatically and can be wrong, especially numbers, law and dates. Check anything that matters before using it in an official transaction."]],
+faq:[["Is it really free?","Yes, and there is nothing to buy. The site runs on a limited daily free inference allowance, so you see your message counter before you start."],["What makes it different?","Three things: the interface is Arabic-first with real right-to-left layout, the limit is shown instead of being a hidden wall mid-conversation, and memory stays in your browser with no account."],["Where do my chats go?","Saved chats stay in your browser. The text of each message is sent to Cloudflare Workers AI to generate the answer, and Cloudflare commits to zero retention for standard inference apart from the exceptions stated in its policy. We keep no copy of our own and link it to no account."],["Can I trust the answers?","Answers are generated automatically and can be wrong, especially numbers, law and dates. Check anything that matters before using it in an official transaction."]],
 legal:"Raphael is a free tool with no account. Answers are generated automatically and can be wrong. Do not send sensitive information you would not want to pass through an external service.",
-hint:"Your chats stay in this browser.",clear:"Clear this chat",mic:"Voice input",micNo:"This browser does not support voice input",listening:"Listening…",engine:"Engine"}
+hint:"Your chats and your saved facts stay on this device. The text of each message is sent to Cloudflare Workers AI to generate the answer, and nothing is stored on our side beyond that.",clear:"Clear this chat",mic:"Voice input",micNo:"This browser does not support voice input",listening:"Listening…",engine:"Engine"}
 };
 var S={lang:"ar",chats:[],active:{},tab:"advice",mem:[],use:{d:"",n:0},busy:false,abort:null,err:""};
 function t(){return T[S.lang]}
